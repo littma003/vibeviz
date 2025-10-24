@@ -1,7 +1,7 @@
 "use client";
 
 import { Menu } from "@base-ui-components/react";
-import { useSetAtom } from "jotai";
+import { useSetAtom, useAtomValue } from "jotai";
 import {
   Activity,
   ActivityIcon,
@@ -11,6 +11,7 @@ import {
   Circle,
   Cylinder,
   Download,
+  Gauge,
   Hexagon,
   Home,
   Layers,
@@ -29,6 +30,8 @@ import {
 import Link from "next/link";
 import type * as React from "react";
 import { useRef } from "react";
+import { UndoRedoButtons } from "@/features/history";
+import { togglePerformanceMonitorAtom, isPerformanceMonitorVisibleAtom } from "@/features/canvas/state";
 import { createShaderObject } from "@/features/shaders/factories/shader-factory";
 import {
   createAudioParticle,
@@ -55,6 +58,7 @@ interface ComposeBarProps {
   onExport: () => void;
   onSave: () => void;
   onExportZip: () => void;
+  onExportHtml: () => void;
 }
 
 function ChevronDownIcon(props: React.ComponentProps<"svg">) {
@@ -75,8 +79,10 @@ const menuPopupClass =
 const menuItemClass =
   "flex items-center gap-2 cursor-default py-2 px-3 text-xs leading-4 outline-none select-none data-[highlighted]:bg-neutral-800 data-[highlighted]:text-purple-300 transition-colors";
 
-export function ComposeBar({ onExport, onSave, onExportZip }: ComposeBarProps) {
+export function ComposeBar({ onExport, onSave, onExportZip, onExportHtml }: ComposeBarProps) {
   const addObject = useSetAtom(addObjectAtom);
+  const togglePerformanceMonitor = useSetAtom(togglePerformanceMonitorAtom);
+  const isPerformanceMonitorVisible = useAtomValue(isPerformanceMonitorVisibleAtom);
   const glbFileInputRef = useRef<HTMLInputElement>(null);
 
   const handleGLBFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -436,8 +442,28 @@ export function ComposeBar({ onExport, onSave, onExportZip }: ComposeBarProps) {
         </Menu.Portal>
       </Menu.Root>
 
-      {/* Export & Save Buttons */}
+      {/* Undo/Redo Buttons */}
       <div className="ml-auto flex items-center gap-2">
+        <UndoRedoButtons showTooltips />
+      </div>
+
+      {/* Performance Monitor Toggle */}
+      <button
+        type="button"
+        onClick={() => togglePerformanceMonitor()}
+        className={`flex h-8 items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-medium select-none transition-colors ${
+          isPerformanceMonitorVisible
+            ? 'border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700'
+            : 'border-neutral-700 bg-neutral-800 text-neutral-200 hover:bg-neutral-700'
+        }`}
+        title={isPerformanceMonitorVisible ? '隐藏性能监控器' : '显示性能监控器'}
+      >
+        <Gauge className="w-3.5 h-3.5" />
+        性能
+      </button>
+
+      {/* Export & Save Buttons */}
+      <div className="flex items-center gap-2">
         <button
           type="button"
           onClick={onSave}
@@ -446,22 +472,40 @@ export function ComposeBar({ onExport, onSave, onExportZip }: ComposeBarProps) {
           <Download className="w-3.5 h-3.5" />
           Save
         </button>
-        <button
-          type="button"
-          onClick={onExportZip}
-          className="flex h-8 items-center justify-center gap-2 rounded-lg border border-purple-600 bg-purple-600 px-4 text-xs font-medium text-white select-none hover:bg-purple-700 hover:border-purple-700 focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-purple-500 active:bg-purple-800 transition-colors"
-        >
-          <Download className="w-3.5 h-3.5" />
-          Export ZIP
-        </button>
-        <button
-          type="button"
-          onClick={onExport}
-          className="flex h-8 items-center justify-center gap-2 rounded-lg border border-blue-600 bg-blue-600 px-4 text-xs font-medium text-white select-none hover:bg-blue-700 hover:border-blue-700 focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-blue-500 active:bg-blue-800 transition-colors"
-        >
-          <Download className="w-3.5 h-3.5" />
-          Export Video
-        </button>
+        {/* Export Menu */}
+        <Menu.Root>
+          <Menu.Trigger className="flex h-8 items-center justify-center gap-1.5 rounded-lg border border-blue-600 bg-blue-600 px-4 text-xs font-medium text-white select-none hover:bg-blue-700 hover:border-blue-700 focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-blue-500 active:bg-blue-800 transition-colors">
+            <Download className="w-3.5 h-3.5" />
+            Export <ChevronDownIcon className="-mr-1" />
+          </Menu.Trigger>
+          <Menu.Portal>
+            <Menu.Positioner className="outline-none z-50" sideOffset={8}>
+              <Menu.Popup className={menuPopupClass}>
+                <Menu.Item
+                  className={menuItemClass}
+                  onClick={onExport}
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  Export Video
+                </Menu.Item>
+                <Menu.Item
+                  className={menuItemClass}
+                  onClick={onExportZip}
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  Export ZIP
+                </Menu.Item>
+                <Menu.Item
+                  className={menuItemClass}
+                  onClick={onExportHtml}
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  Export HTML
+                </Menu.Item>
+              </Menu.Popup>
+            </Menu.Positioner>
+          </Menu.Portal>
+        </Menu.Root>
       </div>
     </div>
   );

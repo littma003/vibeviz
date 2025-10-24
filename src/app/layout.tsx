@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Providers } from "./providers";
+// import { FeatureDashboard } from "@/components/debug/feature-dashboard";
 
 export const metadata: Metadata = {
   title: "Vibeviz - Music Video Studio",
@@ -16,6 +17,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className="antialiased" suppressHydrationWarning>
         <Providers>{children}</Providers>
+        {/* <FeatureDashboard /> */}
       </body>
     </html>
   );

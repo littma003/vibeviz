@@ -1,285 +1,101 @@
-# Vibeviz
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vibeviz 🎵✨
 
+**一款专业、开源的音频反应式3D场景编辑器。**
 
+Vibeviz 利用现代 Web 技术（Next.js, React Three Fiber, WebGPU），让您能够轻松创作出令人惊叹的、与音乐同步的3D视觉艺术作品。无论是为您的音乐创建MV，还是进行现场表演的视觉设计，Vibeviz 都能提供强大而直观的创作工具。
 
-> **Audio-Reactive 3D Scene Editor** built with Next.js, React Three Fiber, and Three.js WebGPU/TSL## Getting Started
-
-
-
-[![TypeScript](https://img.shields.io/badge/TypeScript-100%25-blue.svg)](https://www.typescriptlang.org/)First, run the development server:
-
+[![TypeScript](https://img.shields.io/badge/TypeScript-100%25-blue.svg)](https://www.typescriptlang.org/)
 [![Next.js](https://img.shields.io/badge/Next.js-15-black.svg)](https://nextjs.org/)
-
-[![WebGPU](https://img.shields.io/badge/WebGPU-TSL-green.svg)](https://threejs.org/)```bash
-
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)npm run dev
-
-# or
-
-Create stunning audio-reactive 3D visualizations with a professional, modular editor.yarn dev
-
-# or
-
----pnpm dev
-
-# or
-
-## ✨ Featuresbun dev
-
-```
-
-- 🎨 **Intuitive UI** - Scene tree, inspector, timeline, and 3D viewport
-
-- 🎵 **Audio-Reactive** - Sync visuals to audio with waveform analysisOpen [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-- 🎬 **Keyframe Animation** - Full keyframing powered by AnimeJS
-
-- 🎮 **WebGPU/TSL** - Modern, high-performance 3D renderingYou can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-- 📦 **Modular Architecture** - Clean, feature-based organization
-
-- 🎯 **Type-Safe** - 100% TypeScript with strict modeThis project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-- 🎨 **Dark UI** - Beautiful, minimalistic interface
-
-- 📚 **Well Documented** - Comprehensive guides and references## Learn More
-
-
-
----To learn more about Next.js, take a look at the following resources:
-
-
-
-## 🚀 Quick Start- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-```bash
-
-# Install dependenciesYou can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-pnpm install
-
-## Deploy on Vercel
-
-# Run development server
-
-pnpm devThe easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-
-
-# Open your browserCheck out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-# http://localhost:3000/editor
-```
+[![WebGPU](https://img.shields.io/badge/WebGPU-TSL-green.svg)](https://threejs.org/)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
 
 ---
 
-## 📖 Documentation
+## 🚀 快速上手
 
-**Start here**: [DOC-INDEX.md](DOC-INDEX.md) - Complete documentation index
+我们为不同需求的用户提供了清晰的指引。
 
-### Quick Links
+### 🎨 对于创作者 (Users)
 
-| Document | Description |
-|----------|-------------|
-| [DOC-INDEX.md](DOC-INDEX.md) | 📖 Documentation navigation guide |
-| [PROJECT-COMPLETE.md](PROJECT-COMPLETE.md) | 🎯 Complete project overview |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | 🏗️ System architecture |
-| [README-EDITOR.md](README-EDITOR.md) | 📘 User guide |
-| [QUICK-REFERENCE.md](QUICK-REFERENCE.md) | ⚡ Developer recipes |
-| [DIAGRAMS.md](DIAGRAMS.md) | 📊 Visual diagrams |
-| [CHECKLIST.md](CHECKLIST.md) | ✅ Implementation status |
+如果您想立即开始创作，请按以下步骤操作：
 
----
+1.  **安装依赖**:
+    ```bash
+    pnpm install
+    ```
+2.  **启动应用**:
+    ```bash
+    pnpm dev
+    ```
+3.  **开始创作**:
+    在浏览器中打开 `http://localhost:3000/editor`，尽情挥洒您的创意！
 
-## 🎨 Editor Overview
+> **想要了解如何使用编辑器？** 请查阅我们的 **[用户手册](docs/USER_MANUAL.md)**。
 
-### Layout
+### 💻 对于开发者 (Developers)
 
-```
-┌───────────────────────────────────────────────────┐
-│                  Compose Bar                      │
-│  [Cube] [Pyramid] [Torus] [Shader] [Waveform]   │
-├─────────┬──────────────────────┬─────────────────┤
-│  Scene  │                      │   Inspector     │
-│  Tree   │    3D Viewport       │   Panel         │
-│         │                      │                 │
-│  □ Cube │      [Scene]         │   - Transform   │
-│  ○ Cam  │                      │   - Material    │
-│         │                      │   - Keyframes   │
-├─────────┴──────────────────────┴─────────────────┤
-│         Timeline Controls & Keyframes             │
-└───────────────────────────────────────────────────┘
-```
+如果您希望为 Vibeviz 贡献代码或进行二次开发：
 
-### Features
+1.  **Fork & Clone**: Fork 本仓库并克隆到本地。
+2.  **安装依赖**:
+    ```bash
+    pnpm install
+    ```
+3.  **启动开发服务**:
+    ```bash
+    pnpm dev
+    ```
+4.  **开始编码**:
+    项目入口位于 `src/app/editor/page.tsx`。我们欢迎任何形式的贡献！
 
-- **Scene Tree** - Manage objects, toggle visibility, delete
-- **Inspector** - Edit transforms, materials, add keyframes
-- **Compose Bar** - Create primitives, shaders, cameras
-- **Timeline** - Play/pause, scrub, visualize keyframes
-- **Viewport** - Real-time 3D preview with orbit controls
+> **想深入了解项目架构和贡献指南？** 请从 **[开发者文档](docs/DEVELOPER_GUIDE.md)** 开始。
 
 ---
 
-## 🛠️ Tech Stack
+## ✨ 核心功能
 
-- **Next.js 15** - React framework
-- **React Three Fiber** - 3D in React
-- **Three.js WebGPU/TSL** - Modern shaders
-- **AnimeJS** - Keyframe animation
-- **ToneJS** - Audio analysis
-- **Jotai** - State management
-- **Tailwind CSS** - Styling
-- **TypeScript** - Type safety
+*   **🎵 音频驱动**: 自动分析音频波形，将视觉元素与音乐节奏精准同步。
+*   **🎬 实时3D编辑**: 提供包含场景树、属性检查器和时间轴的专业编辑界面。
+*   **🚀 高性能渲染**: 基于 WebGPU 和 TSL（Three.js Shader Language），实现顶尖的实时渲染性能。
+*   **📦 预设库系统**: 内置丰富的材质和灯光预设，并支持保存自定义预设，加速您的创作流程。
+*   **导出与分享**: 支持将您的作品导出为独立的 `.html` 文件或优化的 `.zip` 项目包，轻松与他人分享。
+*   **📈 性能分析**: 内置实时性能监控器，帮助您在创作时优化场景。
 
 ---
 
-## 📦 Project Structure
+## 🛠️ 主要技术栈
 
-```
-src/
-├── app/                    # Next.js pages
-│   ├── page.tsx           # Landing page
-│   └── editor/page.tsx    # Editor app
-├── components/ui/         # Shared UI components
-├── features/              # Feature modules
-│   ├── audio/            # Audio handling
-│   ├── canvas/           # 3D rendering
-│   ├── compose/          # Object creation
-│   ├── inspector/        # Property editor
-│   ├── keyframes/        # Animation system
-│   ├── scene/            # Scene state
-│   └── timeline/         # Timeline UI
-└── lib/                  # Utilities & shaders
-```
+*   **框架**: [Next.js 15](https://nextjs.org/)
+*   **3D渲染**: [React Three Fiber](https://docs.pmnd.rs/react-three-fiber), [Three.js (WebGPU)](https://threejs.org/)
+*   **音频处理**: [Tone.js](https://tonejs.github.io/)
+*   **动画**: [Anime.js](https://animejs.com/)
+*   **状态管理**: [Jotai](https://jotai.org/)
+*   **UI**: [Tailwind CSS](https://tailwindcss.com/) & [Lucide Icons](https://lucide.dev/)
+*   **类型安全**: 100% [TypeScript](https://www.typescriptlang.org/)
 
 ---
 
-## 🎯 Object Types
+## 📚 项目文档
 
-- **Primitives** - Cube, Pyramid, Torus, Cylinder (with materials)
-- **GLB Models** - Import 3D models with animations
-- **Shaders** - TSL-based shader planes (Rainbow shader included)
-- **Waveform Instancer** - Audio-reactive object instancing
-- **Waveform Lines** - Audio-reactive line visualizations
-- **Cameras** - Keyframeable cameras with active state
-- **Lights** - Ambient, Directional, Point, Spot, Environment
-- **Postprocessors** - TSL post-effects framework
-- **Particles** - Audio and Dynamic particle systems with force fields
+为了保持根目录的整洁，我们将详细文档统一存放在 `docs/` 目录下。
 
----
-
-## 🎹 Keyframeable Properties
-
-- **Transform**: Position (XYZ), Rotation (XYZ), Scale (XYZ)
-- **Material**: Color, Roughness, Metalness, Emissive Color, Emissive Intensity
-- **Visibility**: Boolean
-- **Camera**: isActive (Boolean)
-- **GLB Model**: activeAnimation (String - switches between animations)
+| 文档 | 描述 |
+| :--- | :--- |
+| **[用户手册](docs/USER_MANUAL.md)** | 📖 学习如何使用 Vibeviz 编辑器的功能。 |
+| **[开发者指南](docs/DEVELOPER_GUIDE.md)** | 🏗️ 深入了解项目架构、模块设计和贡献流程。 |
+| **[贡献指南](docs/CONTRIBUTING.md)** | 🤝 了解如何为项目贡献代码或提出建议。 |
+| **[开发归档](docs/archive/)** | 🗄️ 存放项目的历史开发日志、测试报告和规划文档。 |
 
 ---
 
-## 🎨 Creating Custom Shaders
+## 🤝 如何贡献
 
-```typescript
-// lib/myShader.ts
-import { Fn, time, vec3 } from "three/tsl";
-import * as THREE from "three/webgpu";
+我们非常欢迎社区的贡献！无论是提交 Bug 报告、功能建议还是代码 Pull Request。
 
-export function createMyShader() {
-  const myUniform = uniform(0);
-  
-  const fragment = Fn(() => {
-    const t = time.mul(0.5);
-    return vec3(t.sin(), t.cos(), myUniform);
-  });
-
-  const material = new THREE.NodeMaterial();
-  material.fragmentNode = fragment();
-  
-  return { material, uniforms: { myUniform } };
-}
-```
-
-See [QUICK-REFERENCE.md](QUICK-REFERENCE.md) for more examples.
+请在开始前阅读我们的 **[贡献指南](docs/CONTRIBUTING.md)**。
 
 ---
 
-## 🚀 Roadmap
+## 📝 许可
 
-### ✅ Completed (Foundation)
-- Scene management system
-- Object creation & editing
-- Keyframe system
-- Timeline UI
-- Audio integration
-- 3D rendering (WebGPU)
-- Comprehensive documentation
-
-### ⏳ Next Steps
-- [ ] Wire AnimeJS timeline execution
-- [ ] Audio playback sync
-- [ ] Waveform visualization
-- [ ] More shader presets
-- [ ] Save/Load projects
-
-See [CHECKLIST.md](CHECKLIST.md) for detailed status.
-
----
-
-## 🤝 Contributing
-
-Contributions welcome! Please follow our modular architecture:
-
-1. Create features in `src/features/`
-2. Keep files small and focused
-3. Colocate related code
-4. Use TypeScript
-5. Update documentation
-
-See [QUICK-REFERENCE.md](QUICK-REFERENCE.md) for development patterns.
-
----
-
-## 📝 License
-
-MIT License
-
----
-
-## 🙏 Credits
-
-Built with:
-- [Next.js](https://nextjs.org/) by Vercel
-- [Three.js](https://threejs.org/) by Mr.doob
-- [React Three Fiber](https://docs.pmnd.rs/react-three-fiber) by Poimandres
-- [AnimeJS](https://animejs.com/) by Julian Garnier
-- [ToneJS](https://tonejs.github.io/) by Yotam Mann
-- [Jotai](https://jotai.org/) by Daishi Kato
-- [Tailwind CSS](https://tailwindcss.com/) by Tailwind Labs
-
----
-
-## 🎯 Status
-
-**Version**: 1.0.0 (Foundation Complete)
-
-- ✅ **Core Features**: Complete
-- ✅ **UI Components**: Complete
-- ✅ **Documentation**: Complete
-- ⏳ **Integration**: 95%
-
-**Ready to create stunning audio-reactive 3D visualizations!** 🎨🎵🎬
-
----
-
-<div align="center">
-
-**Made with ❤️ using Next.js, React Three Fiber, and WebGPU**
-
-[Documentation](DOC-INDEX.md) • [Architecture](ARCHITECTURE.md) • [Quick Start](#-quick-start)
-
-</div>
+本项目基于 [MIT License](LICENSE.md) 开源。

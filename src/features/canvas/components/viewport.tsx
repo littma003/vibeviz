@@ -1,15 +1,16 @@
 "use client";
 
-import { OrbitControls, PerformanceMonitor } from "@react-three/drei";
+import { OrbitControls, PerformanceMonitor, Stats } from "@react-three/drei";
 import { Canvas, useThree } from "@react-three/fiber";
 import { useAtomValue, useSetAtom } from "jotai";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import * as THREE from "three/webgpu";
 import {
   sceneObjectsAtom,
   selectedObjectIdsAtom,
 } from "@/features/scene/state";
 import type { CameraObject, PostprocessorObject } from "@/features/scene/types";
+import { isPerformanceMonitorVisibleAtom } from "../state";
 import { PostprocessingRenderer, SceneRenderer } from "./index";
 
 interface ViewportProps {
@@ -35,6 +36,7 @@ function CanvasCapture({
 export function Viewport({ onCanvasReady }: ViewportProps) {
   const objects = useAtomValue(sceneObjectsAtom);
   const setSelectedIds = useSetAtom(selectedObjectIdsAtom);
+  const isPerformanceMonitorVisible = useAtomValue(isPerformanceMonitorVisibleAtom);
   const [dpr, setDpr] = useState(1.5);
   const postprocessors = useMemo(
     () =>
@@ -53,12 +55,16 @@ export function Viewport({ onCanvasReady }: ViewportProps) {
     [objects],
   );
 
+  const handlePointerMissed = useCallback(() => {
+    setSelectedIds([]);
+  }, [setSelectedIds]);
+
   return (
     <div className="relative w-full h-full rounded-2xl border border-neutral-800 bg-neutral-900/50 overflow-hidden">
       <Canvas
         dpr={dpr}
         frameloop="always"
-        onPointerMissed={() => setSelectedIds([])}
+        onPointerMissed={handlePointerMissed}
         gl={async (props) => {
           type RendererParameters = ConstructorParameters<
             typeof THREE.WebGPURenderer
@@ -76,6 +82,9 @@ export function Viewport({ onCanvasReady }: ViewportProps) {
           onIncline={() => setDpr(2)}
           onDecline={() => setDpr(1)}
         >
+          {/* Performance Stats - conditionally rendered */}
+          {isPerformanceMonitorVisible && <Stats />}
+          
           {/* <ambientLight intensity={0.3} /> */}
           {/* <pointLight position={[10, 10, 10]} intensity={1} /> */}
           <SceneRenderer objects={objects} />

@@ -102,8 +102,19 @@ export async function exportProjectToZip(
     }
   }
 
-  const blob = await zip.generateAsync({ type: "blob" });
+  // 使用更高的压缩级别
+  const blob = await zip.generateAsync({ 
+    type: "blob",
+    compression: "DEFLATE",
+    compressionOptions: {
+      level: 9  // 最高压缩级别
+    }
+  });
+  
   const zipFilename = filename || `${project.metadata.name}.zip`;
+  const originalSize = blob.size;
+  console.log(`导出 ZIP: ${(originalSize / 1024).toFixed(1)}KB`);
+  
   saveAs(blob, zipFilename);
 }
 
@@ -211,6 +222,20 @@ export function generateThumbnail(
     thumbnailCanvas.width = 320;
     thumbnailCanvas.height = 180;
     ctx.drawImage(canvas, 0, 0, 320, 180);
+    
+    // 使用 WebP 格式以获得更好的压缩
+    // 如果浏览器不支持 WebP，回退到 JPEG
+    try {
+      const webpData = thumbnailCanvas.toDataURL("image/webp", 0.8);
+      // 检查是否真的生成了 WebP（某些浏览器会回退到 PNG）
+      if (webpData.startsWith("data:image/webp")) {
+        return webpData;
+      }
+    } catch (e) {
+      console.log("WebP 不支持，使用 JPEG");
+    }
+    
+    // 回退到 JPEG
     return thumbnailCanvas.toDataURL("image/jpeg", 0.7);
   } catch (error) {
     console.error("Failed to generate thumbnail:", error);

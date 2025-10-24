@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibeviz Player</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      overflow: hidden;
+    }
+    
+    #root {
+      width: 100vw;
+      height: 100vh;
+    }
+    
+    #loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0a0a0a;
+      z-index: 9999;
+    }
+    
+    #loading.hidden {
+      display: none;
+    }
+    
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(255, 255, 255, 0.1);
+      border-top-color: #10b981;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    .loading-text {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #888;
+    }
+    
+    .error {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #dc2626;
+      color: white;
+      padding: 20px 30px;
+      border-radius: 8px;
+      text-align: center;
+      max-width: 400px;
+    }
+    
+    .error h3 {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    <div class="spinner"></div>
+    <div class="loading-text">加载中...</div>
+  </div>
+  
+  <div id="root"></div>
+  
+  <script>
+    // Vibeviz Scene Data will be injected here
+    // __VIBEVIZ_SCENE_DATA__
+    
+    // Check if data is loaded
+    if (typeof window.vibevizData === 'undefined') {
+      document.getElementById('loading').innerHTML = `
+        <div class="error">
+          <h3>加载失败</h3>
+          <p>场景数据未找到</p>
+        </div>
+      `;
+    } else {
+      // Hide loading after a short delay
+      setTimeout(() => {
+        document.getElementById('loading').classList.add('hidden');
+      }, 1000);
+      
+      console.log('Vibeviz Player loaded');
+      console.log('Scene data:', window.vibevizData);
+    }
+  </script>
+  
+  <!-- Player script will be loaded here -->
+  <script>
+    // Simple player implementation
+    // In production, this would load the full React player bundle
+    console.log('Vibeviz Standalone Player');
+    console.log('Project:', window.vibevizData?.metadata?.name);
+    console.log('Objects:', window.vibevizData?.scene?.objects?.length);
+  </script>
+</body>
+</html>

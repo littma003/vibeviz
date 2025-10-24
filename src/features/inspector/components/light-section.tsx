@@ -6,6 +6,8 @@ import { DragInput } from "@/components/ui/drag-input";
 import { currentTimeAtom } from "@/features/audio/state";
 import { addKeyframeAtom, updateObjectAtom } from "@/features/scene/state";
 import type { LightObject } from "@/features/scene/types";
+import { PresetSelector } from "@/features/presets/components/preset-selector";
+import { usePresets } from "@/features/presets/hooks/use-presets";
 
 type LightSectionProps = {
   objectId: string;
@@ -16,6 +18,7 @@ export function LightSection({ objectId, light }: LightSectionProps) {
   const updateObject = useSetAtom(updateObjectAtom);
   const addKeyframe = useSetAtom(addKeyframeAtom);
   const currentTime = useAtomValue(currentTimeAtom);
+  const { applyPreset, savePreset } = usePresets();
 
   const handleColorChange = (color: string) => {
     updateObject(objectId, { color } as Partial<LightObject>);
@@ -54,8 +57,25 @@ export function LightSection({ objectId, light }: LightSectionProps) {
     } as Partial<LightObject>);
   };
 
+  const handleApplyPreset = (presetId: string) => {
+    const updatedLight = applyPreset(presetId, light);
+    if (updatedLight) {
+      updateObject(objectId, updatedLight as Partial<LightObject>);
+    }
+  };
+
+  const handleSavePreset = (name: string) => {
+    savePreset(name, "light", light);
+  };
+
   return (
     <div className="space-y-4">
+      {/* Preset Selector */}
+      <PresetSelector
+        type="light"
+        onApply={handleApplyPreset}
+        onSave={handleSavePreset}
+      />
       <div className="space-y-2">
         <p className="text-xs font-medium text-neutral-400">Light Type</p>
         <p className="text-sm text-neutral-200 capitalize">{light.lightType}</p>

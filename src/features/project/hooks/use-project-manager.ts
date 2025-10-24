@@ -325,6 +325,50 @@ export function useProjectManager() {
     [createProjectData, currentProjectMetadata],
   );
 
+  const exportAsHtml = useCallback(
+    async (name: string, canvas: HTMLCanvasElement | null) => {
+      const projectData = await createProjectData(
+        name,
+        canvas,
+        currentProjectMetadata?.id,
+      );
+      
+      // 获取播放器模板
+      const templateResponse = await fetch('/player-template.html');
+      const template = await templateResponse.text();
+      
+      // 序列化场景数据
+      const sceneData = {
+        metadata: projectData.metadata,
+        scene: projectData.scene,
+        audio: projectData.audio.clip ? {
+          id: projectData.audio.clip.id,
+          name: projectData.audio.clip.name,
+          duration: projectData.audio.clip.duration,
+        } : null,
+      };
+      
+      const sceneJson = JSON.stringify(sceneData, null, 2);
+      
+      // 替换占位符
+      const html = template.replace(
+        '// __VIBEVIZ_SCENE_DATA__',
+        `window.vibevizData = ${sceneJson};`
+      );
+      
+      // 创建 Blob 并下载
+      const blob = new Blob([html], { type: 'text/html' });
+      const filename = `${projectData.metadata.name}.html`;
+      
+      // 使用 file-saver 保存
+      const { saveAs } = await import('file-saver');
+      saveAs(blob, filename);
+      
+      console.log(`导出 HTML: ${filename}`);
+    },
+    [createProjectData, currentProjectMetadata],
+  );
+
   const loadProject = useCallback(
     async (projectId: string) => {
       const stored = loadLocalProject(projectId);
@@ -409,6 +453,7 @@ export function useProjectManager() {
     currentProjectMetadata,
     saveProject,
     exportProject,
+    exportAsHtml,
     importProject,
     loadProject,
     deleteProject,

@@ -6,6 +6,8 @@ import { DragInput } from "@/components/ui/drag-input";
 import { currentTimeAtom } from "@/features/audio/state";
 import { addKeyframeAtom, updateObjectAtom } from "@/features/scene/state";
 import type { Material } from "@/features/scene/types";
+import { PresetSelector } from "@/features/presets/components/preset-selector";
+import { usePresets } from "@/features/presets/hooks/use-presets";
 
 type MaterialSectionProps = {
   objectId: string;
@@ -16,6 +18,7 @@ export function MaterialSection({ objectId, material }: MaterialSectionProps) {
   const updateObject = useSetAtom(updateObjectAtom);
   const addKeyframe = useSetAtom(addKeyframeAtom);
   const currentTime = useAtomValue(currentTimeAtom);
+  const { applyPreset, savePreset } = usePresets();
 
   const handleMaterialChange = (key: keyof Material, value: any) => {
     updateObject(objectId, {
@@ -30,11 +33,31 @@ export function MaterialSection({ objectId, material }: MaterialSectionProps) {
     addKeyframe(objectId, `material.${key}`, currentTime, material[key]);
   };
 
+  const handleApplyPreset = (presetId: string) => {
+    const updatedMaterial = applyPreset(presetId, material);
+    if (updatedMaterial) {
+      updateObject(objectId, { material: updatedMaterial });
+    }
+  };
+
+  const handleSavePreset = (name: string) => {
+    savePreset(name, "material", material);
+  };
+
   return (
     <div className="space-y-3 p-3 rounded-lg bg-neutral-800/30">
-      <h3 className="text-xs font-semibold text-neutral-300 uppercase tracking-wider">
-        Material
-      </h3>
+      <div className="flex items-center justify-between">
+        <h3 className="text-xs font-semibold text-neutral-300 uppercase tracking-wider">
+          Material
+        </h3>
+      </div>
+
+      {/* Preset Selector */}
+      <PresetSelector
+        type="material"
+        onApply={handleApplyPreset}
+        onSave={handleSavePreset}
+      />
 
       <div className="flex items-center gap-2">
         <span className="text-xs text-neutral-400 w-20">Color</span>

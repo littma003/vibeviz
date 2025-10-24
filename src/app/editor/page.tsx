@@ -5,6 +5,7 @@ import { useAudioPlayback } from "@/features/audio/hooks/use-audio-playback";
 import { Viewport } from "@/features/canvas/components/viewport";
 import { ComposeBar } from "@/features/compose/compose-bar";
 import { ExportDialog } from "@/features/export";
+import { useUndoRedoShortcuts } from "@/features/history";
 import { InspectorPanel } from "@/features/inspector/components/inspector-panel";
 import { useKeyframeApplicator } from "@/features/keyframes/hooks/use-keyframe-applicator";
 import { useProjectManager } from "@/features/project";
@@ -21,8 +22,11 @@ function EditorContent() {
   // Handle audio playback
   useAudioPlayback();
 
+  // Enable undo/redo keyboard shortcuts (Ctrl+Z / Ctrl+Y)
+  useUndoRedoShortcuts();
+
   // Project management
-  const { currentProjectMetadata, saveProject, exportProject } =
+  const { currentProjectMetadata, saveProject, exportProject, exportAsHtml } =
     useProjectManager();
 
   // Export dialog state
@@ -39,6 +43,11 @@ function EditorContent() {
     await exportProject(projectName, canvasRef.current);
   };
 
+  const handleExportHtml = async () => {
+    const projectName = currentProjectMetadata?.name || "Untitled Project";
+    await exportAsHtml(projectName, canvasRef.current);
+  };
+
   return (
     <div className="h-screen w-screen bg-neutral-950 text-neutral-50 overflow-hidden flex flex-col px-2 gap-2">
       {/* Top bar - Compose */}
@@ -47,6 +56,7 @@ function EditorContent() {
           onExport={() => setIsExportDialogOpen(true)}
           onSave={() => setIsSaveDialogOpen(true)}
           onExportZip={handleExportZip}
+          onExportHtml={handleExportHtml}
         />
       </div>
 
